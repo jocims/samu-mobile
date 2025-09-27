@@ -1,6 +1,7 @@
 import { Tabs } from 'expo-router';
-import React from 'react';
-
+import { useEffect } from 'react';
+import { View, Text } from 'react-native';
+import { auth, db } from '../../src/firebase/firebaseConfig';
 import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Colors } from '@/constants/theme';
@@ -9,13 +10,19 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 export default function TabLayout() {
   const colorScheme = useColorScheme();
 
+  useEffect(() => {
+    console.log('Firebase Auth:', auth); // should log Auth object
+    console.log('Firestore DB:', db);    // should log Firestore object
+  }, []);
+
   return (
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
         tabBarButton: HapticTab,
-      }}>
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
